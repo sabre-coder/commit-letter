@@ -113,7 +113,7 @@ function save(text,mime,name,parent){
   finally {link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 }
 
-export function mount(host){
+export function mount(host,{titles}={}){
   const box=el('div');
   const root=box.attachShadow({mode:'open'});
   const style=el('style',css);
@@ -230,5 +230,17 @@ export function mount(host){
     }catch{get('message').textContent='The file could not be prepared. Try Copy Markdown.';}
   };
   reset(false);
+  if(titles){
+    const main=get('mode').closest('main');
+    const region=el('section',undefined,'wrap');
+    region.setAttribute('aria-label','Commit Letter editor');
+    region.append(...main.childNodes);
+    main.replaceWith(region);
+    region.querySelector('.panel .note').textContent='Rewrite each title as a change you verified. Choose the correct section. A title alone doesn’t establish what changed.';
+    root.querySelector('footer .note').textContent='Save before leaving. Imported titles and edits stay in this tab until you save or copy.';
+    items=titles.map(text=>({text,group:'Improved',include:false}));
+    get('import').open=false;
+    rows();draw(false);
+  }
   return ()=>{items=[];record=null;box.remove();};
 }

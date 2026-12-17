@@ -1,10 +1,10 @@
 # Commit Letter
 
-Make a client update from selected Git commit titles. Pick changes, rewrite the technical parts and add the decision you need from your client. Check the final text before sharing. No GitHub sign-in, model, server or API key required.
+Write a client update from selected Git commit titles, project notes or Payload CMS page titles. Pick changes, rewrite the technical parts and add the decision you need from your client. Check the final text before sharing. No GitHub sign-in, model, server or API key required.
 
 **[Download the offline editor](https://github.com/sabre-coder/commit-letter/releases/download/v1.0.0/Commit-Letter.html)** · [See the fictional PDF](example.pdf) · [Use the Herdr pane](#herdr-plugin) · [Checksums](SHA256SUMS)
 
-[Use the bb panel](#bb-panel)
+[Use the bb panel](#bb-panel) · [Try the Payload CMS plugin](payload/README.md)
 
 ![A fictional Harbour Store update with three included changes and one internal note excluded from the client preview](preview.png)
 
@@ -16,6 +16,10 @@ Make a client update from selected Git commit titles. Pick changes, rewrite the 
 4. For a branded report, add your studio and client names, choose the ink colour and use **Print / PDF**. Turn off browser headers and footers to avoid printing the private file path. Print the unchanged example to test the layout for free.
 
 **Keep the HTML draft private.** It can still contain original titles you removed from the preview. The editor keeps edits in memory and makes no network requests. Only share a reviewed Markdown file or finished PDF. Commit messages can contain private data. Warning labels cannot catch everything.
+
+## Payload CMS plugin
+
+Choose up to 40 titles on one content list and rewrite them into a client update. Only the changes you check go into the report. The [setup guide](payload/README.md) covers the data limits and a quick test. This integration has been tested with a simulated list. A native Payload installation is unverified.
 
 ## bb panel
 
