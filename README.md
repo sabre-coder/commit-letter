@@ -4,6 +4,8 @@ Make a client update from selected Git commit titles. Pick changes, rewrite the 
 
 **[Download the offline editor](https://github.com/sabre-coder/commit-letter/releases/download/v1.0.0/Commit-Letter.html)** · [See the fictional PDF](example.pdf) · [Use the Herdr pane](#herdr-plugin) · [Checksums](SHA256SUMS)
 
+[Use the bb panel](#bb-panel)
+
 ![A fictional Harbour Store update with three included changes and one internal note excluded from the client preview](preview.png)
 
 ## Try it
@@ -14,6 +16,26 @@ Make a client update from selected Git commit titles. Pick changes, rewrite the 
 4. For a branded report, add your studio and client names, choose the ink colour and use **Print / PDF**. Turn off browser headers and footers to avoid printing the private file path. Print the unchanged example to test the layout for free.
 
 **Keep the HTML draft private.** It can still contain original titles you removed from the preview. The editor keeps edits in memory and makes no network requests. Only share a reviewed Markdown file or finished PDF. Commit messages can contain private data. Warning labels cannot catch everything.
+
+## bb panel
+
+The [bb marketplace](https://getbb.app/marketplace) can discover this separate front end from the same repository. It gives you a panel for editing reviewed notes, including Markdown bullets and Git titles. No automated reading of your workspace. Markdown output remains free.
+
+![Commit Letter client preview with three changes selected, a next step requested, and an internal note excluded](bb/panel.png)
+
+Check the [manifest](package.json), [entry point](bb/app.mjs) and [empty server](bb/server.mjs) before installing a trusted plugin. bb installs plugins with full access. Requires bb 0.52.0 or later with a compatible SDK and Git. To pin this panel version, use the [Git install form](https://github.com/get-bb/bb/blob/desktop-v0.52.0/plugins/bb-guide/skills/bb-plugin-authoring/references/distribution.md).
+
+```sh
+bb plugin install git:https://github.com/sabre-coder/commit-letter.git@v1.1.0
+```
+
+1. Open **Commit Letter** in bb. Try the fictional example or enter a project and paste your own notes. Paste one change per line. Keep confidential details out. The parser skips Markdown headings, fenced code and unchecked to-do items. Check the list for anything it missed.
+2. Only tick the changes you intend to include. Choose sections and edit descriptions. Check your summary, next step and selected text before saving the Markdown. Save before switching away. The panel keeps no history.
+3. For the optional designed report, open **Branded PDF or print** and save a private HTML draft. It contains the approved changes and the four project fields. Open it in a browser and review the downloaded draft before printing. The original 1.0 author licence covers this print layout too.
+
+The panel registers no automatic actions or tools. It does not request chat data, read repositories, make network calls or send messages. The host and your browser may independently keep logs, history, clipboard data and downloads. Host restrictions can affect downloads. Manual Markdown copy is available if clipboard access is blocked.
+
+Source checks used [bb's documented plugin API](https://github.com/get-bb/bb/blob/desktop-v0.52.0/plugins/bb-guide/skills/bb-plugin-authoring/references/frontend-registration.md). Chrome ran the actual panel with a simulated host at 16 widths. The downloaded draft recreated the same Markdown. Installation inside bb has not been verified. Run `node --test test/panel.test.mjs` for the panel tests and `python3 -IB bb/build.py` to regenerate the two modules shared with the offline editor. The panel and sample use AI assistance.
 
 ## Herdr plugin
 

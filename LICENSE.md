@@ -1,6 +1,6 @@
 # Commit Letter 1.0
 
-The Python picker, build script, tests, Herdr manifest and editor/model.js use [MIT](LICENSE-MIT).
+The Python picker, build scripts, tests, Herdr and bb manifests, editor/model.js and the bb panel code use [MIT](LICENSE-MIT). The embedded offline editor in bb/offline.mjs retains the separate print terms below. Panel version 1.1.0 uses the same 1.0 print licence. There is no second fee.
 
 You may download and run the complete editor for personal or business use. The draft editor, preview, Markdown exports and printing the unchanged fictional example are free. This includes local copies assembled by the picker. Your own input and the Markdown you export belong to you.
 

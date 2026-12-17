@@ -1,0 +1,43 @@
+{
+  "name": "bb-plugin-commit-letter",
+  "version": "1.1.0",
+  "description": "Turn selected project notes into a client update. Save Markdown free or prepare a private draft for the optional paid print layout.",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "homepage": "https://github.com/sabre-coder/commit-letter",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sabre-coder/commit-letter.git"
+  },
+  "engines": {
+    "bb": ">=0.52.0",
+    "bbPluginSdk": ">=0.6.255 <1.0.0"
+  },
+  "keywords": [
+    "bb-plugin",
+    "client-report",
+    "markdown",
+    "project-updates",
+    "handover",
+    "changelog",
+    "offline"
+  ],
+  "bb": {
+    "name": "Commit Letter",
+    "description": "Review selected milestones, save a client update as Markdown or prepare a private draft for the optional paid print layout.",
+    "branding": {
+      "icon": "FileText"
+    },
+    "server": "./bb/server.mjs",
+    "app": "./bb/app.mjs",
+    "skills": []
+  },
+  "bbMarketplace": {
+    "category": "file-viewers-and-editors",
+    "secondaryCategories": [
+      "tasks-and-workflows"
+    ],
+    "screenshots": [
+      "./bb/panel.png"
+    ]
+  }
+}
