@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+.private/
+review-*.html
+commit-letter-*.html
+*.draft.html

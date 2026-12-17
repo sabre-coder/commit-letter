@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Commit Letter · Private editor</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<template id="picked"></template>
+<header class="top">
+ <a class="brand" href="#work"><svg viewBox="0 0 38 38" width="34" height="34" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="9" fill="#213858"/><path d="M9 10H29V28H9ZM9 11L19 19L29 11" fill="none" stroke="white" stroke-width="2"/><path d="M12 24H20" stroke="#FFB575" stroke-width="3"/></svg>Commit Letter</a>
+ <span class="local">Offline · Private draft</span>
+ <button class="quiet" id="guide">How it works</button>
+</header>
+<main id="work">
+ <section id="panel" aria-labelledby="title">
+  <div class="heading">
+   <div><p class="caption" id="origin">Sample project</p><h1 id="title">Draft an update</h1></div>
+   <button class="quiet" id="reset">Start blank</button>
+  </div>
+  <p id="private" class="small">Use a fictional example or bring your own titles. Nothing is posted or saved automatically.</p>
+  <noscript>This local editor needs JavaScript enabled in a browser.</noscript>
+  <div class="twocol">
+   <label>Project<input type="text" maxlength="72" autocomplete="off" id="project" placeholder="e.g. Harbour Shop"></label>
+   <label>Reporting period<input type="text" maxlength="50" autocomplete="off" id="period" placeholder="e.g. 8–14 June"></label>
+  </div>
+  <label>Summary <span class="opt">Optional</span><textarea id="summary" maxlength="540" rows="3" placeholder="What changed for the client?"></textarea></label>
+  <div class="row">
+   <h2>Changes <span id="n"></span></h2>
+   <button id="paste" class="quiet">Paste titles</button>
+  </div>
+  <p class="small" id="instructions">Edit the wording for your reader. Include only the changes you have verified.</p>
+  <div id="choices" aria-describedby="instructions"></div>
+  <button id="add" class="secondary">+ Add a change</button>
+  <label>Next step <span class="opt">Optional</span><textarea id="next" maxlength="320" rows="2" placeholder="What needs a decision?"></textarea></label>
+  <details id="branding">
+   <summary>Print layout and branding</summary>
+   <div class="twocol">
+    <label>Prepared by<input id="company" maxlength="70" type="text" autocomplete="off" placeholder="Studio or name"></label>
+    <label>Prepared for<input id="client" maxlength="70" type="text" autocomplete="off" placeholder="Client or team"></label>
+   </div>
+   <label>Ink colour<select id="colour"><option value="navy">Harbour blue</option><option value="green">Evergreen</option><option value="plum">Mulberry</option><option value="black">Black</option></select></label>
+   <p class="small">Print A4 or Letter from your browser. The Markdown file uses only the project, period, summary, selected changes and next step.</p>
+  </details>
+ </section>
+ <section id="output" aria-labelledby="preview">
+  <div class="row compact"><h2 id="preview" tabindex="-1">Client preview</h2><span class="caption" id="status">Review</span></div>
+  <div id="sheet">
+   <article id="report" aria-label="Update preview"></article>
+  </div>
+  <p id="feedback" role="status"></p>
+  <div id="exporters">
+    <p id="problems"></p>
+    <label id="signed"><input id="reviewed" type="checkbox"> I checked the wording, names and private details.</label>
+    <div class="tools">
+     <button id="md" class="primary" disabled>Save Markdown</button>
+     <button id="pdf" class="secondary" disabled>Print / PDF</button>
+    </div>
+    <p class="small" id="terms"></p>
+  </div>
+ </section>
+</main>
+<footer>Keep this editor file private. Share only a reviewed export. <button id="rules" class="quiet">Licence and privacy</button></footer>
+<dialog id="bulk" aria-labelledby="bulkTitle">
+ <button class="quiet x" data-close>Cancel</button>
+ <h2 id="bulkTitle">Paste commit titles</h2>
+ <p>One change per line. Only include titles that can be reviewed on this device. No credentials or source code.</p>
+ <p class="small">One way to get up to 30 subjects in a trusted local checkout</p>
+ <code>git log --no-merges -30 --format=%s</code>
+ <label>Titles<textarea id="subjects" rows="7" maxlength="12000" placeholder="fix: Show the right date after midnight&#10;feat: Add a receipt download"></textarea></label>
+ <p class="small">Common Git prefixes suggest a category. Check each suggestion. New titles start unchecked.</p>
+ <p role="alert" id="bulkIssue"></p>
+ <button id="import" class="primary">Add titles</button>
+</dialog>
+<dialog id="info" aria-labelledby="infoTitle">
+ <button class="quiet x" data-close>Close</button>
+ <h2 id="infoTitle">A private working copy</h2>
+ <ol>
+  <li>Start blank and paste one change per line, or open a private draft made with the optional Python or Herdr tool. New Git titles are excluded until you select them.</li>
+  <li>Describe the outcome in words your client understands. Verify that each change happened. A commit alone cannot tell you whether a release reached customers.</li>
+  <li>Check the full preview and remove any confidential details. Review warnings are simple hints. They cannot detect every secret or inaccuracy.</li>
+  <li>Save Markdown for free or print a branded update. In the print dialogue disable browser headers and footers. They can expose the private file path.</li>
+ </ol>
+ <h3>Price and licence</h3>
+ <p>Use the title picker, draft editor, Markdown exports and unchanged fictional print sample for free. To print, save as PDF or otherwise use the designed layout with real updates, pay 6,400 sats or 0.0021 ETH once per report author for this edition. Wallet fees may apply. Includes unlimited clients and permission to send finished reports to them. Keep your payment record. No subscription or key.</p>
+ <p>You retain your content. Please do not redistribute or sell the editor or its print template. The MIT terms for the Python tool are separate. Applicable consumer rights remain unchanged.</p>
+ <h3>Privacy</h3>
+ <p>No sign-in, model, analytics, storage or upload feature. This file can contain the original selected titles even after you edit them. Export your work before closing. The editor does not save changes. Your browser may restore form fields or retain downloads. Only share a reviewed export.</p>
+ <p class="small">Commit Letter 1.0 · sabre-coder · AI-assisted code and design. Use the public repository for support. Leave private projects and payment details out of issues.</p>
+</dialog>
+<dialog id="payment" aria-labelledby="payTitle">
+ <button class="quiet x" data-close>Close</button>
+ <p class="caption">Commit Letter · 1.0</p>
+ <h2 id="payTitle">Print licence</h2>
+ <p>One payment per author covers this edition for all clients. Already paid? Skip the transfer and tick the box below. Markdown exports remain free.</p>
+ <label>Choose one currency<select id="currency"><option value="bitcoin">Bitcoin · 6,400 sats</option><option value="ethereum">Ethereum · 0.0021 ETH</option></select></label>
+ <div class="payline" id="bitcoin">
+  <img width="170" height="170" src="data:image/png;base64,@@BITCOIN@@" alt="Bitcoin request for the amount and address alongside">
+  <div><strong>0.00006400 BTC</strong><p class="small">Bitcoin mainnet · on-chain</p><code>bc1qgrl4xqvdu03hwacv02jtky4cp6yls0fq05mywx</code></div>
+ </div>
+ <div class="payline" id="ethereum" hidden>
+  <img width="170" height="170" src="data:image/png;base64,@@ETHEREUM@@" alt="Ethereum request for the amount and address alongside">
+  <div><strong>0.0021 ETH</strong><p class="small">Ethereum mainnet · native</p><code>0xb67072a78A7a59B9cD2d50605595d1Da4332b65F</code></div>
+ </div>
+ <p class="small">Check the address, amount, network and fees in your own wallet. Transfers are public and may be irreversible. Keep your receipt. The editor never connects to a wallet and relies on your confirmation.</p>
+ <label class="tick"><input type="checkbox" id="paid"> I paid for a print licence for this edition.</label>
+ <p class="small">Turn off browser headers and footers when printing to protect your file path.</p>
+ <button class="primary" id="confirmPrint" disabled>Continue to print</button>
+</dialog>
+<dialog id="resetDialog" aria-labelledby="resetTitle">
+ <h2 id="resetTitle">Clear this working view?</h2>
+ <p>Unsaved edits will be lost. The original HTML file on disk stays unchanged.</p>
+ <div class="tools"><button class="secondary" data-close autofocus>Cancel</button><button class="primary" id="confirmReset">Start blank</button></div>
+</dialog>
+<script>@@MODEL@@</script>
+<script>@@EDITOR@@</script>
+</body></html>

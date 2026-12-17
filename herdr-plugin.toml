@@ -1,0 +1,12 @@
+id = "sabre.commit-letter"
+name = "Commit Letter"
+version = "1.0.0"
+min_herdr_version = "0.9.5"
+description = "Turn selected local Git subjects into a reviewed client update. Free Markdown export. Optional licensed print layout."
+platforms = ["linux", "macos"]
+
+[[panes]]
+id = "draft"
+title = "Draft a client update"
+placement = "overlay"
+command = ["python3", "-I", "-B", "letter.py", "--pane"]
