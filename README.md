@@ -23,11 +23,11 @@ Choose up to 40 titles on one content list and rewrite them into a client update
 
 ## bb panel
 
-The [bb marketplace](https://getbb.app/marketplace) can discover this separate front end from the same repository. It gives you a panel for editing reviewed notes, including Markdown bullets and Git titles. No automated reading of your workspace. Markdown output remains free.
+The [Commit Letter listing on the bb marketplace](https://getbb.app/marketplace/commit-letter) links to this separate front end. This community plugin is unreviewed. It gives you a panel for editing reviewed notes, including Markdown bullets and Git titles. No automated reading of your workspace. Markdown output remains free.
 
 ![Commit Letter client preview with three changes selected, a next step requested, and an internal note excluded](bb/panel.png)
 
-Check the [manifest](package.json), [entry point](bb/app.mjs) and [empty server](bb/server.mjs) before installing a trusted plugin. bb installs plugins with full access. Requires bb 0.52.0 or later with a compatible SDK and Git. To pin this panel version, use the [Git install form](https://github.com/get-bb/bb/blob/desktop-v0.52.0/plugins/bb-guide/skills/bb-plugin-authoring/references/distribution.md).
+Check the [manifest](package.json), [entry point](bb/app.mjs) and [empty server](bb/server.mjs) before installing a trusted plugin. bb installs plugins with full access. Requires bb 0.52.0 or later with a compatible SDK and Git. The marketplace command is `bb plugin install commit-letter`. To pin this panel version, use the [Git install form](https://github.com/get-bb/bb/blob/desktop-v0.52.0/plugins/bb-guide/skills/bb-plugin-authoring/references/distribution.md).
 
 ```sh
 bb plugin install git:https://github.com/sabre-coder/commit-letter.git@v1.1.0
